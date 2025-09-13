@@ -1,0 +1,221 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PLC1 Infographic — Context-Aligned Standards (CHS) [Dark Metallic]</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* ====== Dark Metallic Theme (Times-like font) ====== */
+  :root{
+    --bg:#0b0f14;            /* deep space */
+    --bg2:#0e141c;           /* panel backdrop */
+    --panel:#0f1724;         /* card base */
+    --ink:#e6e6e6;           /* primary text */
+    --muted:#a3b0bf;         /* secondary text */
+    --stroke:#1f2a37;        /* outline */
+    --brand:#00c6ff;         /* cyber cyan */
+    --accent:#f59e0b;        /* amber */
+    --violet:#a78bfa;        /* violet */
+    --green:#22c55e;         /* electric green */
+    --glow:0 10px 30px rgba(0,198,255,.25);
+  }
+  html,body{
+    margin:0;
+    background:
+      radial-gradient(1200px 700px at 80% -10%, rgba(0,198,255,.18), transparent 60%),
+      radial-gradient(900px 600px at -10% 110%, rgba(167,139,250,.18), transparent 55%),
+      linear-gradient(135deg, #0b0f14, #0d131b 35%, #0e141c);
+    color:var(--ink);
+    font-family:"Times New Roman", Times, Georgia, serif;
+    letter-spacing:.1px;
+    line-height:1.5;
+  }
+  .wrap{max-width:1080px;margin:28px auto;padding:18px}
+  /* Metallic header with sheen */
+  .hero{
+    position:relative;
+    border-radius:18px;
+    padding:22px 26px;
+    background:
+      linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,0) 35%),
+      linear-gradient(120deg, #202b39 0%, #0f1724 45%, #1a2130 100%);
+    border:1px solid #2a3647;
+    box-shadow: var(--glow);
+  }
+  .hero:after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent);
+    mix-blend-mode:screen; pointer-events:none;
+  }
+  .hero h1{margin:0 0 6px 0; font-size:30px; letter-spacing:.5px}
+  .hero p{margin:0; color:var(--muted); font-size:14px}
+
+  /* Grid */
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:18px}
+  .card{
+    position:relative;
+    grid-column:span 6;
+    background:
+      linear-gradient(160deg, rgba(255,255,255,.04), rgba(255,255,255,0) 40%),
+      linear-gradient(180deg, #0f1724, #0c1220);
+    border:1px solid #2a3647;
+    border-radius:16px;
+    padding:16px 18px;
+    box-shadow:0 8px 18px rgba(0,0,0,.35);
+    overflow:hidden;
+  }
+  .card:before{
+    /* metallic edge highlight */
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(255,255,255,.06), transparent 20%, transparent 80%, rgba(255,255,255,.04));
+    pointer-events:none;
+  }
+  .card h3{margin:0 0 10px 0; font-size:18px; letter-spacing:.4px}
+  .card h3 .dot{color:var(--brand)}
+  ul{margin:8px 0 0 18px}
+  li{margin:4px 0}
+  .badge{
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:999px;
+    font-weight:bold;
+    font-size:12px;
+    margin:0 8px 8px 0;
+    color:#071018;
+    background:linear-gradient(145deg,#64d8ff,#b5f3ff);
+    border:1px solid #8fe8ff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 4px 12px rgba(100,216,255,.2);
+  }
+  .badge.alt{background:linear-gradient(145deg,#ffd37a,#ffe6b1);border-color:#ffd37a}
+  .badge.violet{background:linear-gradient(145deg,#c1b0ff,#e3dbff);border-color:#c1b0ff}
+  .kpis{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+  .kpi{
+    flex:1; min-width:150px;
+    padding:12px;
+    border-radius:14px;
+    background:
+      linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,0) 40%),
+      linear-gradient(180deg,#0c1a14,#0a1510);
+    border:1px solid #1b3b2b;
+    color:#d6f5e3;
+    box-shadow:0 6px 16px rgba(0,0,0,.35);
+  }
+  .kpi b{display:block;font-size:22px; color:#9af2b8}
+  .kpi:nth-child(2){background:linear-gradient(160deg, rgba(255,255,255,.05), transparent 40%), linear-gradient(180deg,#11192c,#0d1424); border-color:#223253; color:#dbe6ff}
+  .kpi:nth-child(2) b{color:#9cc6ff}
+  .kpi:nth-child(3){background:linear-gradient(160deg, rgba(255,255,255,.05), transparent 40%), linear-gradient(180deg,#1c1230,#140d24); border-color:#2e1f54; color:#f0e8ff}
+  .kpi:nth-child(3) b{color:#c9b4ff}
+  .kpi:nth-child(4){background:linear-gradient(160deg, rgba(255,255,255,.05), transparent 40%), linear-gradient(180deg,#1f180e,#151008); border-color:#4a3516; color:#ffe9c7}
+  .kpi:nth-child(4) b{color:#ffd18a}
+
+  .strip{
+    grid-column:span 12;
+    background:
+      linear-gradient(160deg, rgba(255,255,255,.04), rgba(255,255,255,0) 40%),
+      linear-gradient(90deg, #1d1323, #0f1724 60%, #0b1a1c);
+    border:1px dashed #3a2d45;
+    border-radius:14px;
+    padding:14px 18px;
+    box-shadow:0 6px 16px rgba(0,0,0,.35);
+  }
+  .strip h3{margin:0 0 8px 0; font-size:18px}
+  ol{margin:8px 0 0 18px}
+
+  .footer{color:var(--muted);font-size:12px;margin-top:16px;text-align:center}
+
+  /* Neon divider */
+  .divider{
+    height:2px; margin:14px 0;
+    background:linear-gradient(90deg, transparent, var(--brand), var(--violet), var(--accent), transparent);
+    filter:blur(.2px);
+  }
+  @media (max-width:920px){.card{grid-column:span 12}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>PLC1 | Context‑Aligned Standards — CHS (SMBP)</h1>
+      <p>Dark metallic, vivid one‑pager for the 10:45–12:00 sharing session</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot">●</span> Context & Needs</h3>
+        <span class="badge">Bilingual STEM</span>
+        <span class="badge alt">Ethics & Safety</span>
+        <span class="badge violet">Digital/Data Literacy</span>
+        <ul>
+          <li>Programs: Regular, SMTE, EP, SMBP; strong Phitsanulok community links.</li>
+          <li>Learner profile: Thai middle/high schoolers aiming for global readiness.</li>
+          <li>Environment: Active Learning + Google Classroom (hybrid).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="dot">●</span> Existing Fit (A1)</h3>
+        <ul>
+          <li>PDCA cycle with annual curriculum revision and term reviews.</li>
+          <li>Standards: 8 Learning Areas • 5 Key Competencies • 8 Desirable Characteristics.</li>
+          <li>Checks: classroom authentic tasks → school dashboards → O‑NET trends.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="dot">●</span> Teacher Action (A2)</h3>
+        <ul>
+          <li><b>Bilingual Science Communication Project</b> — 4‑week cycle.</li>
+          <li>Target: ≥90% use ≥10 technical terms; Proficient+ on rubric.</li>
+          <li>Deliverable: 5‑min talk + 2‑min Q&A; recorded for moderation.</li>
+        </ul>
+        <div class="kpis">
+          <div class="kpi"><b>40%</b> Scientific Accuracy</div>
+          <div class="kpi"><b>30%</b> Language</div>
+          <div class="kpi"><b>20%</b> Presentation</div>
+          <div class="kpi"><b>10%</b> Q&A</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="dot">●</span> If Not Contextualized — Suggested Standards</h3>
+        <ul>
+          <li>CEFR progression (M1 A2 → M6 B2) + science‑talk tasks each term.</li>
+          <li>Data‑literacy tasks twice/term; spreadsheets & graphs across subjects.</li>
+          <li>Active‑learning fidelity: ≥3 routines/week; one formative check/week.</li>
+          <li>Inclusion dashboard: accommodations + gap reviews per term.</li>
+          <li>Attendance ≥95% & early alerts; monthly family‑communication pulse.</li>
+          <li>PDCA transparency: artifacts posted to staff portal each term.</li>
+        </ul>
+      </div>
+
+      <div class="strip">
+        <h3>90‑second Script for PLC Sharing</h3>
+        <ol>
+          <li><b>Context (25s):</b> SMBP, bilingual STEM, ethics/safety, real‑world links.</li>
+          <li><b>What works (35s):</b> PDCA + active learning + checks + remedial; science‑talk project.</li>
+          <li><b>If missing (20s):</b> CEFR/data‑literacy/inclusion dashboards/transparency.</li>
+          <li><b>Invite (10s):</b> swap rubrics; pilot cross‑school moderation next term.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3><span class="dot">●</span> Reflect & Communicate Creatively</h3>
+        <ul>
+          <li><i>Ask for precision:</i> Which group? Which evidence? Term target? Owner?</li>
+          <li><i>What I like & will use:</i> rubric + vocab log → micro‑pilot → share results.</li>
+          <li><i>How to communicate:</i> 1‑page infographic + 2‑min recap video + exemplars.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      © CHS SMBP • MD Showket Hasan • Module 6 — Educational QA • Present in browser or export as PDF
+    </div>
+  </div>
+</body>
+</html>
